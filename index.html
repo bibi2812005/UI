@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Study Hub Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main id="login" class="login-shell">
+    <section class="login-panel">
+      <div class="brand-mark"><i data-lucide="graduation-cap"></i></div>
+      <div>
+        <p class="eyebrow">Prototype SWP391</p>
+        <h1 class="login-title">AI Study Hub</h1>
+        <p class="login-copy">Không gian quản lý tài liệu học tập, hỏi đáp AI, chia sẻ nhóm và kiểm soát dung lượng cho sinh viên.</p>
+      </div>
+      <form id="loginForm" class="form-stack">
+        <div class="field">
+          <label for="email">Email hoặc username</label>
+          <input id="email" value="duongnguyendinhthang" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" value="StudyHub@123" autocomplete="current-password">
+        </div>
+        <button class="primary-btn" type="submit"><i data-lucide="log-in"></i>Đăng nhập</button>
+        <button class="ghost-btn" type="button" id="registerDemo"><i data-lucide="mail-check"></i>Demo đăng ký OTP</button>
+      </form>
+    </section>
+    <section class="login-visual">
+      <div class="flow-board">
+        <div class="flow-tile"><i data-lucide="upload-cloud"></i><strong>Upload</strong><span>Validate MIME type, quota, progress và lưu metadata.</span></div>
+        <div class="flow-tile"><i data-lucide="bot"></i><strong>AI Chat</strong><span>Hỏi đáp theo document, folder hoặc toàn bộ tài liệu.</span></div>
+        <div class="flow-tile"><i data-lucide="users"></i><strong>Group</strong><span>Tạo nhóm, mời thành viên và publish tài liệu học tập.</span></div>
+        <div class="flow-tile"><i data-lucide="database"></i><strong>Storage</strong><span>Theo dõi dung lượng, trash usage và nâng cấp gói.</span></div>
+        <div class="flow-tile"><i data-lucide="shield-check"></i><strong>Security</strong><span>JWT, Redis blacklist, OTP và phân quyền tài liệu.</span></div>
+        <div class="flow-tile"><i data-lucide="history"></i><strong>History</strong><span>Lưu vết upload, delete, restore, download và payment.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark"><i data-lucide="graduation-cap"></i></div>
+        <span>AI Study Hub</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-page="dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</button>
+        <button class="nav-btn" data-page="documents"><i data-lucide="folder-open"></i>Tài liệu</button>
+        <button class="nav-btn" data-page="ai"><i data-lucide="bot"></i>Trợ lý AI</button>
+        <button class="nav-btn" data-page="groups"><i data-lucide="users"></i>Làm việc nhóm</button>
+        <button class="nav-btn" data-page="storage"><i data-lucide="database"></i>Storage</button>
+        <button class="nav-btn" data-page="history"><i data-lucide="history"></i>Lịch sử</button>
+        <button class="nav-btn" data-page="admin"><i data-lucide="shield"></i>Admin</button>
+        <button class="nav-btn" data-page="flashcards"><i data-lucide="layers"></i>Flashcards</button>
+      </nav>
+      <div class="quota-box">
+        <div class="quota-top"><span>Storage</span><span>6.4 / 10GB</span></div>
+        <div class="bar"><span></span></div>
+        <button class="ghost-btn" data-page-jump="storage"><i data-lucide="arrow-up-circle"></i>Nâng cấp</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <label class="search-box">
+          <i data-lucide="search"></i>
+          <input id="globalSearch" placeholder="Tìm tài liệu, nhóm, lịch sử...">
+        </label>
+        <div class="top-actions">
+          <button class="primary-btn" id="openUpload"><i data-lucide="upload-cloud"></i>Upload</button>
+          <button class="ghost-btn" id="openChatQuick"><i data-lucide="sparkles"></i>Hỏi AI</button>
+          <div class="user-chip"><span class="avatar">TD</span>ThangDND</div>
+          <button class="icon-btn" id="logout" title="Đăng xuất"><i data-lucide="log-out"></i></button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-head">
+          <div>
+            <h2>Lưu trữ và học tập tập trung</h2>
+            <p>Dashboard gom nhanh tài liệu, AI, nhóm và dung lượng để demo các luồng chính.</p>
+          </div>
+          <button class="primary-btn" id="dashboardUpload"><i data-lucide="plus"></i>Tài liệu mới</button>
+        </div>
+        <div class="metrics">
+          <div class="metric"><i data-lucide="file-text"></i><strong>128</strong><span>Tài liệu đang lưu</span></div>
+          <div class="metric"><i data-lucide="hard-drive"></i><strong>64%</strong><span>Dung lượng đã dùng</span></div>
+          <div class="metric"><i data-lucide="message-square-text"></i><strong>42</strong><span>Lượt hỏi AI tuần này</span></div>
+          <div class="metric"><i data-lucide="users"></i><strong>5</strong><span>Nhóm học tập</span></div>
+        </div>
+        <div class="workgrid">
+          <section class="surface">
+            <div class="surface-head">
+              <h3>Tài liệu gần đây</h3>
+              <button class="ghost-btn" data-page-jump="documents"><i data-lucide="folder-open"></i>Xem tất cả</button>
+            </div>
+            <div class="doc-list" id="recentDocs"></div>
+          </section>
+          <section class="surface">
+            <div class="surface-head"><h3>Upload nhanh</h3><span class="badge green">MIME check</span></div>
+            <div class="quick-panel">
+              <button class="upload-drop" id="dropUpload">
+                <i data-lucide="upload-cloud"></i>
+                <strong>Chọn file để upload</strong>
+                <span>pdf, docx, pptx, png, jpg, txt, mp3, mp4</span>
+              </button>
+              <div class="activity-list">
+                <div class="activity"><span class="file-icon"><i data-lucide="check"></i></span><div><strong>Redis blacklist ready</strong><br><span class="muted">Logout token sẽ bị chặn sau khi đăng xuất.</span></div></div>
+                <div class="activity"><span class="file-icon"><i data-lucide="scan-search"></i></span><div><strong>AI retrieval ready</strong><br><span class="muted">Tìm context theo tài liệu được cấp quyền.</span></div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-documents">
+        <div class="page-head">
+          <div>
+            <h2>Quản lý tài liệu</h2>
+            <p>Upload, preview, filter, download, chỉnh sửa metadata và chuyển vào thùng rác.</p>
+          </div>
+          <button class="primary-btn" data-upload><i data-lucide="upload"></i>Upload tài liệu</button>
+        </div>
+        <section class="surface">
+          <div class="surface-head">
+            <div class="filters" id="docFilters">
+              <button class="filter active" data-filter="All">Tất cả</button>
+              <button class="filter" data-filter="Document">Document</button>
+              <button class="filter" data-filter="Image">Image</button>
+              <button class="filter" data-filter="Video">Video</button>
+              <button class="filter" data-filter="Audio">Audio</button>
+            </div>
+            <span class="badge">Sort: upload mới nhất</span>
+          </div>
+          <div class="doc-list" id="allDocs"></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-ai">
+        <div class="page-head">
+          <div>
+            <h2>Trợ lý AI</h2>
+            <p>Chat realtime, tóm tắt tài liệu và hỏi đáp dựa trên context được phép truy cập.</p>
+          </div>
+          <button class="ghost-btn" id="summarizeBtn"><i data-lucide="wand-sparkles"></i>Tóm tắt tài liệu</button>
+        </div>
+        <div class="chat-layout">
+          <section class="surface">
+            <div class="surface-head"><h3>Phạm vi hỏi đáp</h3></div>
+            <div class="chat-scope">
+              <button class="scope-option active"><i data-lucide="file-text"></i>Document: Software Architecture.pdf</button>
+              <button class="scope-option"><i data-lucide="folder"></i>Folder: SWP391</button>
+              <button class="scope-option"><i data-lucide="database"></i>Toàn bộ tài liệu cá nhân</button>
+              <button class="scope-option"><i data-lucide="users"></i>Group: PRJ301 Study</button>
+            </div>
+          </section>
+          <section class="surface chat-window">
+            <div class="surface-head"><h3>AI Chatbox</h3><span class="badge green">RAG context</span></div>
+            <div class="messages" id="messages">
+              <div class="msg ai">Chào ThangDND, mình đã sẵn sàng đọc tài liệu bạn chọn. Bạn có thể hỏi nội dung, yêu cầu tóm tắt hoặc nhờ tạo checklist ôn tập.</div>
+              <div class="msg user">Tóm tắt tài liệu kiến trúc hệ thống trong 5 ý chính.</div>
+              <div class="msg ai">Tài liệu tập trung vào kiến trúc React frontend, Spring Boot REST API, MySQL metadata, AWS S3 file storage và Redis blacklist cho JWT logout. Điểm quan trọng là hệ thống không lưu file thật trong database.</div>
+            </div>
+            <form class="chat-input" id="chatForm">
+              <input id="chatText" placeholder="Nhập câu hỏi cho AI...">
+              <button class="primary-btn" type="submit"><i data-lucide="send"></i>Gửi</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-groups">
+        <div class="page-head">
+          <div>
+            <h2>Làm việc nhóm</h2>
+            <p>Tạo group, mời thành viên qua email, duyệt yêu cầu và publish tài liệu.</p>
+          </div>
+          <button class="primary-btn" id="createGroup"><i data-lucide="user-plus"></i>Tạo group</button>
+        </div>
+        <div class="cards-grid">
+          <article class="simple-card">
+            <span class="badge green">Leader</span>
+            <h3>SWP391 Backend Team</h3>
+            <p>Mã lớp: A1B2C3. Tài liệu publish: 18. Pending request: 2.</p>
+            <div class="member-stack"><span class="member">MT</span><span class="member">AN</span><span class="member">KH</span><span class="member">+7</span></div>
+          </article>
+          <article class="simple-card">
+            <span class="badge">Member</span>
+            <h3>PRJ301 Study</h3>
+            <p>Folder học nhóm Java Web, slide lecture và bài tập tuần.</p>
+            <div class="member-stack"><span class="member">BD</span><span class="member">TN</span><span class="member">+12</span></div>
+          </article>
+          <article class="simple-card">
+            <span class="badge red">Storage blocked</span>
+            <h3>SWR302 Review</h3>
+            <p>Bạn vẫn xem/download được, nhưng không upload tài liệu mới vì quota cá nhân đã gần đầy.</p>
+            <div class="member-stack"><span class="member">HN</span><span class="member">LP</span><span class="member">+5</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-storage">
+        <div class="page-head">
+          <div>
+            <h2>Storage & Payment</h2>
+            <p>Kiểm tra dung lượng thực tế, tính cả Trash Bin, rồi nâng cấp gói khi cần.</p>
+          </div>
+          <button class="primary-btn" id="syncStorage"><i data-lucide="refresh-cw"></i>Đồng bộ cloud</button>
+        </div>
+        <div class="metrics">
+          <div class="metric"><i data-lucide="hard-drive"></i><strong>10GB</strong><span>Tổng dung lượng</span></div>
+          <div class="metric"><i data-lucide="archive"></i><strong>6.4GB</strong><span>Đã sử dụng</span></div>
+          <div class="metric"><i data-lucide="trash-2"></i><strong>1.1GB</strong><span>Đang trong Trash Bin</span></div>
+          <div class="metric"><i data-lucide="battery-charging"></i><strong>3.6GB</strong><span>Còn trống</span></div>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <h3>Basic +5GB</h3>
+            <span class="price">49K</span>
+            <p class="muted">Phù hợp cá nhân lưu tài liệu học kỳ.</p>
+            <button class="ghost-btn" data-pay="Basic +5GB"><i data-lucide="credit-card"></i>Thanh toán</button>
+          </article>
+          <article class="plan featured">
+            <h3>Study +30GB</h3>
+            <span class="price">129K</span>
+            <p class="muted">Tối ưu cho học nhóm, video bài giảng và slide.</p>
+            <button class="primary-btn" data-pay="Study +30GB"><i data-lucide="credit-card"></i>Thanh toán</button>
+          </article>
+          <article class="plan">
+            <h3>Unlimited Group</h3>
+            <span class="price">249K</span>
+            <p class="muted">Không giới hạn thành viên group theo gói 2.</p>
+            <button class="ghost-btn" data-pay="Unlimited Group"><i data-lucide="credit-card"></i>Thanh toán</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="page-head">
+          <div>
+            <h2>Lịch sử hoạt động</h2>
+            <p>Phân trang hoạt động upload, delete, restore, download, AI và payment.</p>
+          </div>
+          <button class="ghost-btn"><i data-lucide="download"></i>Export CSV</button>
+        </div>
+        <section class="surface">
+          <div class="surface-head"><h3>Timeline mới nhất</h3><span class="badge">Page 1 / 4</span></div>
+          <div class="doc-list" id="historyRows"></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-admin">
+        <div class="page-head">
+          <div>
+            <h2>Admin Console</h2>
+            <p>Tìm kiếm, khóa/mở khóa tài khoản và xem lý do xử lý bảo mật.</p>
+          </div>
+          <button class="danger-btn" id="lockUser"><i data-lucide="lock"></i>Khóa user nghi vấn</button>
+        </div>
+        <section class="surface">
+          <div class="surface-head"><h3>User Management</h3><span class="badge red">Admin only</span></div>
+          <div class="doc-list" id="adminRows"></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-flashcards">
+        <div class="page-head">
+          <div>
+            <h2>Flashcards 3D</h2>
+            <p>Ôn tập kiến thức với hiệu ứng thẻ lật 3D tương tác.</p>
+          </div>
+          <button class="primary-btn" id="addFlashcard"><i data-lucide="plus"></i>Tạo thẻ mới</button>
+        </div>
+        <div class="flashcard-wrapper">
+          <div class="flashcard-scene">
+            <div class="flashcard" id="studyCard">
+              <div class="flashcard-face">
+                <i data-lucide="brain-circuit" style="width: 48px; height: 48px; color: var(--green); margin-bottom: 16px;"></i>
+                <h3>Design Pattern là gì?</h3>
+                <p>Nhấn vào thẻ để lật xem đáp án</p>
+              </div>
+              <div class="flashcard-back">
+                <i data-lucide="check-circle" style="width: 48px; height: 48px; color: white; margin-bottom: 16px;"></i>
+                <h3>Giải pháp tổng thể</h3>
+                <p>Là các giải pháp chung, có thể tái sử dụng cho các vấn đề thường gặp trong thiết kế phần mềm.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flashcard-controls">
+            <button class="ghost-btn" id="prevCard"><i data-lucide="arrow-left"></i>Trước</button>
+            <button class="primary-btn" id="flipCardBtn"><i data-lucide="refresh-cw"></i>Lật thẻ</button>
+            <button class="ghost-btn" id="nextCard">Tiếp<i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="nav-btn active" data-page="dashboard" title="Dashboard"><i data-lucide="layout-dashboard"></i></button>
+      <button class="nav-btn" data-page="documents" title="Tài liệu"><i data-lucide="folder-open"></i></button>
+      <button class="nav-btn" data-page="ai" title="AI"><i data-lucide="bot"></i></button>
+      <button class="nav-btn" data-page="groups" title="Group"><i data-lucide="users"></i></button>
+      <button class="nav-btn" data-page="storage" title="Storage"><i data-lucide="database"></i></button>
+      <button class="nav-btn" data-page="flashcards" title="Flashcards"><i data-lucide="layers"></i></button>
+    </nav>
+  </main>
+
+  <div class="modal-backdrop hidden" id="uploadModal">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+      <div class="modal-head">
+        <h3 id="uploadTitle">Upload tài liệu</h3>
+        <button class="icon-btn" id="closeUpload" title="Đóng"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form class="form-stack" id="uploadForm">
+          <div class="field">
+            <label for="docTitle">Tiêu đề tài liệu</label>
+            <input id="docTitle" value="Lecture 08 - Spring Security">
+          </div>
+          <div class="field">
+            <label for="docType">Loại file</label>
+            <select id="docType">
+              <option>pdf</option>
+              <option>docx</option>
+              <option>pptx</option>
+              <option>png</option>
+              <option>mp4</option>
+              <option>mp3</option>
+            </select>
+          </div>
+          <div class="upload-drop">
+            <i data-lucide="file-up"></i>
+            <strong>spring-security.pdf</strong>
+            <span>2.8MB, MIME type: application/pdf, storage còn trống: 3.6GB</span>
+          </div>
+          <div class="progress hidden" id="uploadProgress">
+            <div class="quota-top"><span>Đang upload lên AWS S3</span><span id="uploadPct">0%</span></div>
+            <div class="bar"><span id="uploadBar"></span></div>
+          </div>
+          <button class="primary-btn" type="submit"><i data-lucide="upload-cloud"></i>Bắt đầu upload</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Action completed</div>
+
+  <!-- External Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/components/UI.js"></script>
+  <script src="js/components/Auth.js"></script>
+  <script src="js/components/Navigation.js"></script>
+  <script src="js/components/DocumentManager.js"></script>
+  <script src="js/components/Chat.js"></script>
+  <script src="js/components/Flashcard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
